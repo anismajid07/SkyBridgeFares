@@ -23,6 +23,7 @@ export default function Header() {
             <strong><PhoneText /></strong>
           </span>
           <span className="header-call-btn"><Icon name="phone" size={20} /></span>
+          <span className="header-call-mobile"><Icon name="phone" size={14} /> Call <PhoneText /></span>
         </PhoneLink>
       </div>
     </header>
