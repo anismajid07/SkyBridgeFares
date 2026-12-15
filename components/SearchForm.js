@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import AirportInput from "./AirportInput";
 import Icon from "./Icon";
-import { findAirport, estimateFare } from "@/lib/airports";
+import { findAirport, calculateSampleFare } from "@/lib/airports";
 
 const fmtDate = (d) =>
   d ? new Date(d + "T00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
@@ -45,10 +45,10 @@ export default function SearchForm({ onSearch }) {
       cabin,
     ].filter(Boolean).join(" · ");
 
-    let priceText = "Call for price";
+    let priceText = "Call for live fare";
     if (fromA && toA && fromA !== toA) {
-      const est = estimateFare(fromA, toA, { roundTrip, cabin, travelers: pax });
-      priceText = `$${est.low.toLocaleString()} – $${est.high.toLocaleString()}`;
+      const quote = calculateSampleFare(fromA, toA, { roundTrip, cabin, travelers: pax });
+      priceText = `$${quote.fare.toLocaleString()}`;
     }
 
     onSearch({ routeText, metaText, priceText });

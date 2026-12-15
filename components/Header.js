@@ -15,6 +15,7 @@ export default function Header() {
           <a href="/#deals">Deals</a>
           <a href="/#why">Why Us</a>
           <a href="/#faq">FAQ</a>
+          <Link href="/about">About</Link>
         </nav>
 
         <PhoneLink className="header-call">

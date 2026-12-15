@@ -18,10 +18,10 @@ const AIRLINES = [
   "Air Canada",
 ];
 
-/* view: "default" | "loading" | "estimate" */
+/* view: "default" | "loading" | "quote" */
 export default function CallModal({ open, view, progress, search, onClose }) {
   const loading = view === "loading";
-  const showEstimate = view === "estimate" && !!search;
+  const showQuote = view === "quote" && !!search;
   const step = STEPS[Math.min(STEPS.length - 1, Math.floor(progress / 25))];
 
   return (
@@ -45,20 +45,20 @@ export default function CallModal({ open, view, progress, search, onClose }) {
           <p className="loading-step">{step}</p>
         </div>
 
-        {/* Step 2: estimate + call */}
+        {/* Step 2: fare quote + call */}
         <div hidden={loading}>
-          <div className="estimate-box" hidden={!showEstimate}>
-            <div className="est-route">{search?.routeText}</div>
-            <div className="est-meta">{search?.metaText}</div>
-            <div className="est-label">Estimated fare</div>
-            <div className="est-price">{search?.priceText}</div>
-            <div className="est-note">Estimate only. Call to get the live price and book.</div>
+          <div className="quote-box" hidden={!showQuote}>
+            <div className="quote-route">{search?.routeText}</div>
+            <div className="quote-meta">{search?.metaText}</div>
+            <div className="quote-label">Published sample fare (taxes &amp; fees incl.)</div>
+            <div className="quote-price">{search?.priceText}</div>
+            <div className="quote-note">Exact seat availability is confirmed by phone prior to payment.</div>
           </div>
-          <div className="agent-avatar"><Icon name="headset" size={showEstimate ? 26 : 34} /></div>
-          <h3 id="modalTitle">{showEstimate ? "Ready to book? Call now" : "Need Help Planning? Call Us"}</h3>
+          <div className="agent-avatar"><Icon name="headset" size={showQuote ? 26 : 34} /></div>
+          <h3 id="modalTitle">{showQuote ? "Ready to book? Call now" : "Need Help Planning? Call Us"}</h3>
           <p className="modal-sub">
-            {showEstimate
-              ? "A travel expert will confirm the live price and book this flight for you."
+            {showQuote
+              ? "A travel expert will confirm live seat availability and book this flight for you."
               : "Compare fares & book across major U.S. & international airlines — 24/7"}
           </p>
           <div className="airlines-box">

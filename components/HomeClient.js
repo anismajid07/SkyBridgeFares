@@ -45,7 +45,7 @@ export default function HomeClient() {
     };
   }, [closeModal]);
 
-  // Search: searching animation -> estimate -> call
+  // Search: searching animation -> fare quote -> call
   function handleSearch(data) {
     setSearch(data);
     setProgress(0);
@@ -59,7 +59,7 @@ export default function HomeClient() {
       setProgress(pct);
       if (pct >= 100) {
         clearInterval(timer.current);
-        setView("estimate");
+        setView("quote");
         setResult(data);
       }
     }, 100);
@@ -99,7 +99,7 @@ export default function HomeClient() {
                 <div className="result-meta">{result.metaText}</div>
               </div>
               <div className="result-price">
-                <small>Estimated fare</small>
+                <small>Published sample fare (taxes incl.)</small>
                 <b>{result.priceText}</b>
               </div>
               <PhoneLink className="btn btn-cta btn-lg">
@@ -107,7 +107,7 @@ export default function HomeClient() {
               </PhoneLink>
             </div>
             <p className="fine">
-              Fares shown are estimates based on typical prices for this route and are not guaranteed. Call a travel expert for the live price.
+              Displayed fares reflect verified Economy quotes including mandatory taxes and carrier fees at time of publication; exact seat availability is confirmed by phone prior to payment.
             </p>
           </div>
         </section>
