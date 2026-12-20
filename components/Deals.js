@@ -2,7 +2,7 @@ import PhoneLink from "./PhoneLink";
 import Icon from "./Icon";
 import { FLIGHT_DEALS } from "@/lib/flightDeals";
 
-export default function Deals() {
+export default function Deals({ deals = FLIGHT_DEALS, lastUpdated }) {
   return (
     <section className="section" id="deals">
       <div className="container">
@@ -14,7 +14,7 @@ export default function Deals() {
           </p>
         </div>
         <div className="routes">
-          {FLIGHT_DEALS.map((d) => (
+          {deals.map((d) => (
             <PhoneLink key={d.id} className="ticket">
               <div className="ticket-top">
                 <div className="ticket-head-row">
@@ -51,6 +51,11 @@ export default function Deals() {
         <p className="fine">
           Displayed fares reflect verified round-trip Economy quotes including mandatory taxes and carrier fees at time of publication; exact seat availability is confirmed by phone prior to payment.
         </p>
+        {lastUpdated && (
+          <p className="fine" style={{ marginTop: 6 }}>
+            Fares last updated: {lastUpdated}
+          </p>
+        )}
       </div>
     </section>
   );

@@ -7,14 +7,19 @@ import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import PhoneLink, { PhoneText } from "@/components/PhoneLink";
 import Icon from "@/components/Icon";
+import { getFlightDeals } from "@/lib/fetchDeals";
 
-export default function Home() {
+export const revalidate = 259200; // 72 hours (3 days) ISR cache
+
+export default async function Home() {
+  const { deals, lastUpdated } = await getFlightDeals();
+
   return (
     <>
       <Header />
       {/* Hero + search form, results card and popup (interactive) */}
       <HomeClient />
-      <Deals />
+      <Deals deals={deals} lastUpdated={lastUpdated} />
       <WhyUs />
       <CallBanner />
       <Faq />
