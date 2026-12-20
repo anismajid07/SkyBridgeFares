@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata = {
   title: `About Us | ${siteConfig.brandName}`,
-  description: `Learn about ${siteConfig.legalName}, our St. Petersburg, FL travel desk, and how we help travelers book flights 24/7.`,
+  description: `Learn about ${siteConfig.brandName} (${siteConfig.legalName}), our St. Petersburg, FL travel desk, and how we help travelers book flights 24/7.`,
 };
 
 export default function AboutPage() {
@@ -20,8 +20,8 @@ export default function AboutPage() {
           <span className="eyebrow">Independent Travel Desk</span>
           <h1>About {siteConfig.brandName}</h1>
           <p className="legal-lead">
-            Our St. Petersburg, Florida-based travel assistance desk helps domestic and international travelers compare published
-            and phone-only airfares, multi-city itineraries, last-minute bookings, and flight changes with live human agents 24/7.
+            {siteConfig.brandAttribution}. Our St. Petersburg, Florida-based travel assistance desk helps domestic and international
+            travelers compare current airfares, multi-city itineraries, last-minute bookings, and flight changes with live human agents 24/7.
           </p>
 
           <div className="info-card">
@@ -71,9 +71,9 @@ export default function AboutPage() {
 
           <h3>Independent Third-Party Disclosure</h3>
           <p>
-            {siteConfig.legalName} acts as an independent third-party flight reservation service and is not
-            affiliated with, endorsed by, or acting on behalf of any specific airline. All carrier fares, mandatory government taxes,
-            carrier-imposed fees, and any applicable agency service fees are disclosed clearly before any ticket is issued.
+            {siteConfig.legalName} ({siteConfig.brandName}) acts as an independent third-party flight reservation service and is not
+            affiliated with, endorsed by, or acting on behalf of any specific airline. All airline fares, mandatory government taxes,
+            and carrier-imposed fees are disclosed clearly before any ticket is issued.
           </p>
 
           <div className="legal-cta-box">

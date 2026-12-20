@@ -25,19 +25,6 @@ export default function HomeClient() {
       abortRef.current.abort();
       abortRef.current = null;
     }
-    try { sessionStorage.setItem("sb_popup_dismissed", "1"); } catch {}
-  }, []);
-
-  // Popup immediately on page load (0ms delay, respecting session dismissal)
-  useEffect(() => {
-    if (!CONFIG.showPopupOnLoad) return;
-    try {
-      if (sessionStorage.getItem("sb_popup_dismissed") === "1") return;
-    } catch {}
-    if (!openRef.current) {
-      setView("default");
-      setOpen(true);
-    }
   }, []);
 
   // Escape closes popup
@@ -152,7 +139,7 @@ export default function HomeClient() {
                 <div className="result-meta">{result.metaText}</div>
               </div>
               <div className="result-price">
-                <small>{result.flights?.length ? "Live lowest fare" : "Live phone quote"}</small>
+                <small>{result.flights?.length ? "Current starting fare (taxes incl.)" : "Live phone quote"}</small>
                 <b>{result.lowestPrice}</b>
               </div>
               <PhoneLink className="btn btn-cta btn-lg">
@@ -161,8 +148,8 @@ export default function HomeClient() {
             </div>
             <p className="fine">
               {result.flights?.length
-                ? "Live fares include mandatory taxes and carrier fees; call our travel desk to confirm seat availability and book."
-                : "Call our 24/7 travel desk for live availability and airline pricing on this route."}
+                ? "Displayed fares reflect current round-trip Economy starting fares including mandatory airline taxes and carrier fees; live seat availability is confirmed by phone prior to payment."
+                : "Call our 24/7 travel desk for live seat availability and airline pricing prior to payment."}
             </p>
           </div>
         </section>

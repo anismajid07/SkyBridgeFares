@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PhoneLink, { PhoneText } from "@/components/PhoneLink";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata = { title: `Privacy Policy | ${siteConfig.brandName}` };
@@ -14,7 +15,7 @@ export default function Privacy() {
           <Link href="/" className="back">&larr; Back to home</Link>
           <h1>Privacy Policy</h1>
           <p>
-            {siteConfig.legalName} (&quot;we&quot;, &quot;us&quot;) respects your privacy.
+            {siteConfig.brandAttribution}. {siteConfig.legalName} (&quot;we&quot;, &quot;us&quot;) respects your privacy.
             This page explains what information we collect and how we use it.
           </p>
           <h3>Information we collect</h3>
@@ -34,8 +35,10 @@ export default function Privacy() {
           <h3>Contact</h3>
           <p>
             Questions? Email <a href={siteConfig.emailHref}>{siteConfig.supportEmail}</a>, call{" "}
-            <a href={siteConfig.phoneHref} className="phone-number-link"><span className="phone-number-text">{siteConfig.phoneDisplay}</span></a>,
-            or write to {siteConfig.legalName} at {siteConfig.address.full}.
+            <PhoneLink className="info-link">
+              <PhoneText />
+            </PhoneLink>
+            , or write to {siteConfig.legalName} at {siteConfig.address.full}.
           </p>
         </div>
       </section>

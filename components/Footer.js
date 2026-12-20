@@ -12,10 +12,7 @@ export default function Footer() {
           <div className="footer-brand">
             <Logo variant="light" id="ftr" />
             <p>
-              <strong>{siteConfig.legalName}</strong> — Domestic &amp; international flight booking desk with live travel experts available 24/7.
-            </p>
-            <p className="footer-address">
-              {siteConfig.address.full}
+              <strong>{siteConfig.brandAttribution}</strong>. Domestic &amp; international flight booking desk with live travel experts available 24/7.
             </p>
           </div>
           <div>
@@ -25,6 +22,7 @@ export default function Footer() {
               <a href="/#why">Why Us</a>
               <a href="/#faq">FAQ</a>
               <Link href="/about">About Us</Link>
+              <Link href="/contact">Contact Us</Link>
               <Link href="/cancellation-refund-policy">Cancellation &amp; Refund Policy</Link>
               <Link href="/privacy">Privacy Policy</Link>
               <Link href="/terms">Terms &amp; Conditions</Link>
@@ -41,9 +39,9 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <p className="disclaimer">
-            <strong>Independent Travel Agency Disclosure:</strong> {siteConfig.legalName} ({siteConfig.domain})
-            is an independent third-party flight booking desk and is not directly affiliated with, endorsed by, or acting on behalf of any specific airline.
-            Principal business address: {siteConfig.address.full}. All carrier names and trademarks belong to their respective owners.
+            <strong>Independent Travel Agency Disclosure:</strong> {siteConfig.brandAttribution}.{" "}
+            {siteConfig.legalName} ({siteConfig.domain}) is an independent third-party flight booking desk and is not directly affiliated with,
+            endorsed by, or acting on behalf of any specific airline. All carrier names and trademarks belong to their respective owners.
           </p>
           <p className="copy" suppressHydrationWarning>
             © {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.

@@ -7,10 +7,10 @@ export default function Deals({ deals = FLIGHT_DEALS, lastUpdated }) {
     <section className="section" id="deals">
       <div className="container">
         <div className="section-head">
-          <span className="eyebrow">Verified Carrier Fares</span>
+          <span className="eyebrow">Current Round-Trip Starting Fares</span>
           <h2 className="section-title">Popular Flight Deals</h2>
           <p className="section-lead">
-            Itemized round-trip Economy fares with mandatory taxes and carrier fees included. Call to confirm live seat availability.
+            Current round-trip Economy starting fares including mandatory airline taxes and carrier fees. Call to confirm live seat availability prior to payment.
           </p>
         </div>
         <div className="routes">
@@ -49,7 +49,7 @@ export default function Deals({ deals = FLIGHT_DEALS, lastUpdated }) {
           ))}
         </div>
         <p className="fine">
-          Displayed fares reflect verified round-trip Economy quotes including mandatory taxes and carrier fees at time of publication; exact seat availability is confirmed by phone prior to payment.
+          Displayed fares reflect current round-trip Economy starting fares including mandatory airline taxes and carrier fees; live seat availability is confirmed by phone prior to payment.
         </p>
         {lastUpdated && (
           <p className="fine" style={{ marginTop: 6 }}>

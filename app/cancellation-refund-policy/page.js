@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata = {
   title: `Cancellation, Changes & Refund Policy | ${siteConfig.brandName}`,
-  description: `Review ${siteConfig.legalName} 24-hour cancellation rules, airline fare policies, refund timelines, and 24/7 support details.`,
+  description: `Review ${siteConfig.brandName} (${siteConfig.legalName}) 24-hour cancellation rules, airline fare policies, refund timelines, and 24/7 support details.`,
 };
 
 export default function CancellationRefundPolicyPage() {
@@ -20,7 +20,7 @@ export default function CancellationRefundPolicyPage() {
           <span className="eyebrow">Booking &amp; Refund Transparency</span>
           <h1>Cancellation, Changes &amp; Refund Policy</h1>
           <p className="legal-lead">
-            At {siteConfig.legalName}, we believe every traveler should know exact cancellation,
+            {siteConfig.brandAttribution}. We believe every traveler should know exact cancellation,
             change, and refund terms before authorizing payment.
           </p>
 
@@ -28,7 +28,7 @@ export default function CancellationRefundPolicyPage() {
           <p>
             Under U.S. Department of Transportation (DOT) regulations, eligible flights booked at least 7 days prior to scheduled
             departure may be canceled within 24 hours of purchase for a full refund to the original form of payment, subject to
-            applicable airline rules and any disclosed agency processing fees.
+            applicable airline rules.
           </p>
 
           <h3>2. Airline Fare Rules &amp; Ticket Types</h3>
@@ -46,11 +46,10 @@ export default function CancellationRefundPolicyPage() {
             contract of carriage and applicable regulations.
           </p>
 
-          <h3>4. Agency Service Fees &amp; Refund Timelines</h3>
+          <h3>4. Refund Processing Timelines</h3>
           <p>
-            Any applicable booking, change, or cancellation assistance service fees charged by {siteConfig.legalName} are disclosed
-            both verbally and in writing prior to ticketing. Approved airline refunds typically process back to your original payment
-            method within 7–14 business days (or 1–2 billing cycles depending on your card issuer).
+            Approved airline refunds typically process back to your original payment method within 7–14 business days
+            (or 1–2 billing cycles depending on your card issuer).
           </p>
 
           <h3>5. How to Request a Cancellation or Change</h3>
