@@ -3,11 +3,26 @@
 import { useEffect, useState } from "react";
 import AirportInput from "./AirportInput";
 import Icon from "./Icon";
-import { findAirport, calculateSampleFare } from "@/lib/airports";
+import { findAirport } from "@/lib/airports";
+
+const CABIN_MAP = {
+  Economy: "1",
+  "Premium Economy": "2",
+  Business: "3",
+  First: "4",
+};
 
 const fmtDate = (d) =>
   d ? new Date(d + "T00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
 const cityName = (a, raw) => (a ? a[1].split(",")[0] : raw.split(" (")[0]);
+
+function extractIata(airport, raw) {
+  if (airport?.[0]) return airport[0];
+  const paren = raw.match(/\(([A-Z]{3})\)/i);
+  if (paren) return paren[1].toUpperCase();
+  const trimmed = raw.trim().toUpperCase();
+  return /^[A-Z]{3}$/.test(trimmed) ? trimmed : "";
+}
 
 export default function SearchForm({ onSearch }) {
   const [tripType, setTripType] = useState("round");
@@ -33,11 +48,15 @@ export default function SearchForm({ onSearch }) {
   function handleSubmit(e) {
     e.preventDefault();
 
-    const fromA = findAirport(from), toA = findAirport(to);
+    const fromA = findAirport(from);
+    const toA = findAirport(to);
+    const fromCode = extractIata(fromA, from);
+    const toCode = extractIata(toA, to);
     const roundTrip = tripType === "round";
     const pax = parseInt(travelers, 10) || 1;
-    const fromName = cityName(fromA, from), toName = cityName(toA, to);
-    const routeText = `${fromName}${fromA ? " (" + fromA[0] + ")" : ""} ${roundTrip ? "⇄" : "→"} ${toName}${toA ? " (" + toA[0] + ")" : ""}`;
+    const fromName = cityName(fromA, from) || fromCode || "Origin";
+    const toName = cityName(toA, to) || toCode || "Destination";
+    const routeText = `${fromName}${fromCode ? " (" + fromCode + ")" : ""} ${roundTrip ? "⇄" : "→"} ${toName}${toCode ? " (" + toCode + ")" : ""}`;
     const metaText = [
       roundTrip ? "Round-trip" : "One-way",
       fmtDate(depart) + (roundTrip && ret ? " – " + fmtDate(ret) : ""),
@@ -45,13 +64,17 @@ export default function SearchForm({ onSearch }) {
       cabin,
     ].filter(Boolean).join(" · ");
 
-    let priceText = "Call for live fare";
-    if (fromA && toA && fromA !== toA) {
-      const quote = calculateSampleFare(fromA, toA, { roundTrip, cabin, travelers: pax });
-      priceText = `$${quote.fare.toLocaleString()}`;
-    }
-
-    onSearch({ routeText, metaText, priceText });
+    onSearch({
+      fromCode,
+      toCode,
+      depart,
+      ret: roundTrip ? ret : "",
+      trip: roundTrip ? "roundtrip" : "oneway",
+      cabinCode: CABIN_MAP[cabin] || "1",
+      adults: pax,
+      routeText,
+      metaText,
+    });
   }
 
   return (
@@ -105,7 +128,7 @@ export default function SearchForm({ onSearch }) {
             <div className="date-part">
               <div className="field-body">
                 <label htmlFor="return">Return</label>
-                <input id="return" type="date" min={depart || today || undefined} value={ret} onChange={(e) => setRet(e.target.value)} />
+                <input id="return" type="date" required={!oneWay} min={depart || today || undefined} value={ret} onChange={(e) => setRet(e.target.value)} />
               </div>
             </div>
           )}

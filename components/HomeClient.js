@@ -11,15 +11,20 @@ export default function HomeClient() {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState("default");
   const [progress, setProgress] = useState(0);
-  const [search, setSearch] = useState(null); // search shown in popup
+  const [search, setSearch] = useState(null); // search + live flights shown in popup
   const [result, setResult] = useState(null); // result card on the page
   const timer = useRef(null);
+  const abortRef = useRef(null);
   const openRef = useRef(false);
   openRef.current = open;
 
   const closeModal = useCallback(() => {
     setOpen(false);
     clearInterval(timer.current);
+    if (abortRef.current) {
+      abortRef.current.abort();
+      abortRef.current = null;
+    }
     try { sessionStorage.setItem("sb_popup_dismissed", "1"); } catch {}
   }, []);
 
@@ -42,27 +47,75 @@ export default function HomeClient() {
     return () => {
       document.removeEventListener("keydown", onKey);
       clearInterval(timer.current);
+      if (abortRef.current) abortRef.current.abort();
     };
   }, [closeModal]);
 
-  // Search: searching animation -> fare quote -> call
-  function handleSearch(data) {
-    setSearch(data);
-    setProgress(0);
+  // Search: loading state -> fetch /api/flights -> live results or fallback
+  async function handleSearch(data) {
+    if (abortRef.current) abortRef.current.abort();
+    clearInterval(timer.current);
+
+    setSearch({ ...data, flights: [], fallback: false });
+    setProgress(15);
     setView("loading");
     setOpen(true);
 
-    const start = Date.now();
-    clearInterval(timer.current);
     timer.current = setInterval(() => {
-      const pct = Math.min(100, ((Date.now() - start) / CONFIG.searchAnimationMs) * 100);
-      setProgress(pct);
-      if (pct >= 100) {
-        clearInterval(timer.current);
-        setView("quote");
-        setResult(data);
+      setProgress((prev) => (prev < 90 ? Math.min(90, prev + 8) : prev));
+    }, 150);
+
+    const hasValidRoute =
+      data.fromCode &&
+      data.toCode &&
+      data.fromCode !== data.toCode &&
+      data.depart &&
+      (data.trip === "oneway" || data.ret);
+
+    let flights = [];
+    let fallback = true;
+
+    if (hasValidRoute) {
+      const controller = new AbortController();
+      abortRef.current = controller;
+      try {
+        const params = new URLSearchParams({
+          from: data.fromCode,
+          to: data.toCode,
+          depart: data.depart,
+          trip: data.trip,
+          cabin: data.cabinCode,
+          adults: String(data.adults),
+        });
+        if (data.ret) params.set("ret", data.ret);
+
+        const res = await fetch(`/api/flights?${params.toString()}`, {
+          signal: controller.signal,
+        });
+        if (res.ok) {
+          const json = await res.json();
+          flights = Array.isArray(json?.flights) ? json.flights : [];
+          fallback = Boolean(json?.fallback) || flights.length === 0;
+        }
+      } catch (err) {
+        if (err?.name === "AbortError") return;
+        fallback = true;
+      } finally {
+        if (abortRef.current === controller) abortRef.current = null;
       }
-    }, 100);
+    }
+
+    clearInterval(timer.current);
+    setProgress(100);
+
+    const lowestPrice = flights.length > 0 && typeof flights[0].price === "number"
+      ? `$${flights[0].price.toLocaleString()}`
+      : "Call for live fare";
+
+    const finalData = { ...data, flights, fallback, lowestPrice };
+    setSearch(finalData);
+    setResult(finalData);
+    setView("results");
   }
 
   return (
@@ -99,15 +152,17 @@ export default function HomeClient() {
                 <div className="result-meta">{result.metaText}</div>
               </div>
               <div className="result-price">
-                <small>Published sample fare (taxes incl.)</small>
-                <b>{result.priceText}</b>
+                <small>{result.flights?.length ? "Live lowest fare" : "Live phone quote"}</small>
+                <b>{result.lowestPrice}</b>
               </div>
               <PhoneLink className="btn btn-cta btn-lg">
                 <Icon name="phone" size={20} /> Call to Book: <PhoneText />
               </PhoneLink>
             </div>
             <p className="fine">
-              Displayed fares reflect verified Economy quotes including mandatory taxes and carrier fees at time of publication; exact seat availability is confirmed by phone prior to payment.
+              {result.flights?.length
+                ? "Live fares include mandatory taxes and carrier fees; call our travel desk to confirm seat availability and book."
+                : "Call our 24/7 travel desk for live availability and airline pricing on this route."}
             </p>
           </div>
         </section>

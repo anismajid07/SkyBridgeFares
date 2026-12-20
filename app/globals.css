@@ -466,20 +466,95 @@ details p { margin-top: 12px; color: var(--muted); line-height: 1.6; }
 .modal-badges span { display: inline-flex; align-items: center; gap: 6px; }
 .modal-badges svg { color: #22C55E; }
 
-/* loading + fare quote */
+/* loading + live flight results */
+.modal-wide { width: min(560px, 100%); }
 .modal-loading { padding: 20px 0 6px; }
 .plane-loader { color: var(--primary); animation: fly 1.4s ease-in-out infinite; margin-bottom: 10px; display: inline-block; }
 @keyframes fly { 0% { transform: translateX(-60px) rotate(45deg); opacity: 0; } 30%, 70% { opacity: 1; } 100% { transform: translateX(60px) rotate(45deg); opacity: 0; } }
 .progress { height: 8px; background: #EEF2F8; border-radius: 8px; overflow: hidden; margin: 16px 0 10px; }
 .progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--primary), var(--primary-2), var(--accent)); border-radius: 8px; transition: width .25s linear; }
 .loading-step { font-size: .85rem; color: #475569; }
-.quote-box { margin: 14px 0 4px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, #EEF4FF, #FFF4EF); border: 1px solid #DBE4FF; }
-.quote-route { font-weight: 800; font-size: 1.02rem; color: #0F172A; }
-.quote-meta { font-size: .8rem; color: #475569; margin-bottom: 8px; }
-.quote-label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #475569; }
-.quote-price { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; background: var(--grad-cta); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.2; }
-.quote-note { font-size: .74rem; color: #475569; margin-top: 4px; }
-.quote-box:not([hidden]) ~ .agent-avatar { width: 52px; height: 52px; margin: 12px auto 8px; }
+
+.live-results-section { margin-top: 14px; text-align: left; }
+.live-results-head {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+  text-align: center;
+}
+.live-results-route { font-weight: 800; font-size: 1.05rem; color: #0F172A; }
+.live-results-meta { font-size: .8rem; color: #475569; margin-top: 2px; }
+
+.live-flights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 290px;
+  overflow-y: auto;
+  margin-bottom: 14px;
+  padding-right: 2px;
+}
+.live-flight-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.live-flight-left { min-width: 0; flex: 1; }
+.live-flight-airline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.live-flight-airline strong { font-size: .92rem; color: #0F172A; }
+.live-flight-num {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: #EFF6FF;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.live-flight-times {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .86rem;
+  font-weight: 600;
+  color: #1E293B;
+  margin-top: 4px;
+}
+.live-flight-arrow { color: var(--primary); }
+.live-flight-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .76rem;
+  color: #64748B;
+  margin-top: 2px;
+}
+.live-flight-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.live-flight-price {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -.02em;
+}
+.live-flight-btn {
+  padding: 7px 12px;
+  font-size: .76rem;
+  gap: 5px;
+}
+.fallback-box { text-align: center; padding: 6px 0 4px; }
 
 /* ===== LEGAL & INFO PAGES ===== */
 .legal { padding: 44px 0 88px; background: var(--bg); min-height: 60vh; }
