@@ -99,7 +99,6 @@ section[id] { scroll-margin-top: 84px; }
 }
 .header-call:hover .header-call-btn { transform: scale(1.07) rotate(-8deg); box-shadow: 0 12px 24px -6px rgba(244, 63, 94, .75); }
 .header-call-mobile { display: none; }
-.hero-mobile-call { display: none; }
 .agent-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, .25); animation: pulse 1.8s infinite; display: inline-block; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); } }
 
@@ -623,15 +622,11 @@ details p { margin-top: 12px; color: var(--muted); line-height: 1.6; }
   .logo-name { font-size: 1.05rem; }
   .logo-sub { font-size: .56rem; letter-spacing: .3em; }
 
-  .hero { padding: 16px 0 24px; }
+  .hero { padding: 18px 0 32px; }
   .hero-copy { margin-bottom: 16px; }
   .hero h1 { font-size: clamp(1.85rem, 7.5vw, 2.4rem); margin-bottom: 8px; }
   .hero-sub { font-size: .92rem; }
   .hero-trust { gap: 8px 14px; font-size: .78rem; margin-top: 16px; }
-  .hero-mobile-call {
-    display: flex; width: 100%; margin-top: 14px;
-    padding: 13px 20px; font-size: .98rem;
-  }
 
   .search-card { width: 100%; max-width: 100%; padding: 16px; border-radius: 18px; }
   .search-top { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 12px; }

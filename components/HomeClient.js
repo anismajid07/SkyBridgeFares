@@ -122,9 +122,6 @@ export default function HomeClient() {
             <span><Icon name="globe" size={18} /> Domestic &amp; international</span>
             <span><Icon name="shield" size={18} /> Secure booking</span>
           </div>
-          <PhoneLink className="btn btn-cta hero-mobile-call">
-            <Icon name="phone" size={18} /> Call Now: <PhoneText />
-          </PhoneLink>
         </div>
       </section>
 
